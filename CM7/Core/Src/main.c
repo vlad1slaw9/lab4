@@ -130,21 +130,21 @@ Error_Handler();
 
     /* USER CODE BEGIN 3 */
 	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
 	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_13, GPIO_PIN_SET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
 	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_14, GPIO_PIN_SET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
 	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_15, GPIO_PIN_SET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
 	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_15, GPIO_PIN_RESET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
 	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_14, GPIO_PIN_RESET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
 	  HAL_GPIO_WritePin(GPIOI, GPIO_PIN_13, GPIO_PIN_RESET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
 	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_RESET);
-	  HAL_Delay(500);
+	  HAL_Delay(125);
   }
   /* USER CODE END 3 */
 }

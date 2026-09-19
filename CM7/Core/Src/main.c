@@ -53,9 +53,8 @@ int a;
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 /* USER CODE BEGIN PFP */
-
+void MakePulse(Pin_PulseTypeDef* str);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -70,7 +69,11 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 int main(void)
 {
   /* USER CODE BEGIN 1 */
-
+	Pin_PulseTypeDef FirstStr;
+	FirstStr.Pins = 13;
+	FirstStr.Pulse = 1000;
+	FirstStr.Pause = 1000;
+	FirstStr.Count = 5;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
@@ -121,7 +124,8 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  a = 0;
+  MakePulse(&FirstStr);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -131,7 +135,7 @@ Error_Handler();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  for (int i = 0; i < 100; i++)
+	 /* for (int i = 0; i < 100; i++)
 	  {
 	  if (i < (a*10))
 	  {
@@ -141,8 +145,7 @@ Error_Handler();
 	  {
 		  HAL_GPIO_WritePin(GPIOI,GREEN_LED_Pin, GPIO_PIN_SET);
 	  }
-	  }
-
+	  }*/
   }
   /* USER CODE END 3 */
 }
@@ -250,6 +253,17 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 			a = 0;
 		}
 	}
+}
+
+void MakePulse(Pin_PulseTypeDef* str)
+{
+for (int i = 0; i < str->Count; i++)
+{
+GPIOI->ODR&= ~(1<<str->Pins);
+HAL_Delay(str->Pulse);
+GPIOI->ODR|=1<<str->Pins;
+HAL_Delay(str->Pause);
+}
 }
 /* USER CODE END 4 */
 

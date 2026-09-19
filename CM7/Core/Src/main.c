@@ -47,11 +47,13 @@
 
 /* USER CODE BEGIN PV */
 uint16_t pin;
+int a;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -129,36 +131,22 @@ Error_Handler();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET)
-	  {
-	  for(int i=0;i<4;i++)
+	  for(int i=0; i<4;i++)
 		  {
-		  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_SET);
-		  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_RESET);
-		  HAL_Delay(200);
-		  }
-	  for(int i=0;i<4;i++)
-			  {
-			  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_RESET);
-			  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_SET);
+		  if (a == 1)
+		  {
+			  HAL_GPIO_TogglePin(GPIOI,1<<(12+i));
 			  HAL_Delay(200);
-			  }
-	  }
-	  else
-	  {
-		  for(int i=4;i>=0;i--)
-			  {
-			  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_SET);
-			  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_RESET);
-			  HAL_Delay(200);
-			  }
-		  for(int i=4;i>=0;i--)
-				  {
-				  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_RESET);
-				  HAL_GPIO_WritePin(GPIOI,1<<(12+i),GPIO_PIN_SET);
-				  HAL_Delay(200);
-				  }
+			  HAL_GPIO_TogglePin(GPIOI,1<<(12+i));
 		  }
+		  else
+		  {
+		  	  HAL_GPIO_TogglePin(GPIOI,1<<(15-i));
+		  	  HAL_Delay(200);
+		  	  HAL_GPIO_TogglePin(GPIOI,1<<(15-i));
+		  }
+		  }
+
   }
   /* USER CODE END 3 */
 }
@@ -238,7 +226,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : PC13 */
   GPIO_InitStruct.Pin = GPIO_PIN_13;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
@@ -249,10 +237,20 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
 
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
+
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+	if (GPIO_Pin == GPIO_PIN_13)
+	{
+		a = !a;
+	}
+}
 /* USER CODE END 4 */
 
 /**

@@ -131,21 +131,17 @@ Error_Handler();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  for(int i=0; i<4;i++)
-		  {
-		  if (a == 1)
-		  {
-			  HAL_GPIO_TogglePin(GPIOI,1<<(12+i));
-			  HAL_Delay(200);
-			  HAL_GPIO_TogglePin(GPIOI,1<<(12+i));
-		  }
-		  else
-		  {
-		  	  HAL_GPIO_TogglePin(GPIOI,1<<(15-i));
-		  	  HAL_Delay(200);
-		  	  HAL_GPIO_TogglePin(GPIOI,1<<(15-i));
-		  }
-		  }
+	  for (int i = 0; i < 100; i++)
+	  {
+	  if (i < (a*10))
+	  {
+		  HAL_GPIO_WritePin(GPIOI,GREEN_LED_Pin, GPIO_PIN_RESET);
+	  }
+	  else
+	  {
+		  HAL_GPIO_WritePin(GPIOI,GREEN_LED_Pin, GPIO_PIN_SET);
+	  }
+	  }
 
   }
   /* USER CODE END 3 */
@@ -248,7 +244,11 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
 	if (GPIO_Pin == GPIO_PIN_13)
 	{
-		a = !a;
+		a = a + 1;
+		if (a == 9)
+		{
+			a = 0;
+		}
 	}
 }
 /* USER CODE END 4 */

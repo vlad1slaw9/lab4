@@ -94,16 +94,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
-  LL_GPIO_SetOutputPin(GPIOI, LL_GPIO_PIN_13|LL_GPIO_PIN_15);
 
-  /**/
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_13|LL_GPIO_PIN_15;
-  GPIO_InitStruct.Mode = LL_GPIO_MODE_OUTPUT;
-  GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
-  GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
-  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;
-  LL_GPIO_Init(GPIOI, &GPIO_InitStruct);
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -133,8 +124,6 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-  a = 0;
-  MakePulse(&FirstStr);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -144,17 +133,24 @@ Error_Handler();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  for (int i = 0; i < 100; i++)
+	  for (int i = 0; i < 10; i++)
 	  {
-	  if (i < (a*10))
-	  {
-		  HAL_GPIO_WritePin(GPIOI,GREEN_LED_Pin, GPIO_PIN_RESET);
-	  }
-	  else
-	  {
-		  HAL_GPIO_WritePin(GPIOI,GREEN_LED_Pin, GPIO_PIN_SET);
-	  }
-	  a
+		  for (int f = 0; f < 10; f++ )
+		  {
+			  for (int step = 0; step < 10; step++)
+			  {
+				  if (step < i)
+				  {
+					  LL_GPIO_ResetOutputPin(GPIOI, GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15);
+				  }
+				  else
+				  {
+					  LL_GPIO_SetOutputPin (GPIOI, GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15);
+				  }
+				  HAL_Delay(1);
+			  }
+		  }
+
 	  }
   }
   /* USER CODE END 3 */
@@ -230,10 +226,10 @@ static void MX_GPIO_Init(void)
   LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_GPIOH);
 
   /**/
-  LL_GPIO_SetOutputPin(GPIOI, GREEN_LED_Pin|LL_GPIO_PIN_14);
+  LL_GPIO_SetOutputPin(GPIOI, GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15);
 
   /**/
-  GPIO_InitStruct.Pin = GREEN_LED_Pin|LL_GPIO_PIN_14;
+  GPIO_InitStruct.Pin = GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15;
   GPIO_InitStruct.Mode = LL_GPIO_MODE_OUTPUT;
   GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
   GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;

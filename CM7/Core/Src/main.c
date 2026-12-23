@@ -55,6 +55,7 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
 void MakePulse(Pin_PulseTypeDef* str);
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -74,6 +75,8 @@ int main(void)
 	FirstStr.Pulse = 800;
 	FirstStr.Pause = 800;
 	FirstStr.Count = 5;
+
+	int pochty;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
@@ -124,8 +127,6 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-  a = 0;
-  MakePulse(&FirstStr);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -135,17 +136,25 @@ Error_Handler();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	 /* for (int i = 0; i < 100; i++)
+	  for (int i = 0; i < 10; i++)
 	  {
-	  if (i < (a*10))
-	  {
-		  HAL_GPIO_WritePin(GPIOI,GREEN_LED_Pin, GPIO_PIN_RESET);
+		  for (int f = 0; f < 10; f++ )
+		  {
+			  for (int step = 0; step < 10; step++)
+			  {
+				  if (step < i)
+				  {
+					  LL_GPIO_ResetOutputPin(GPIOI, GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15);
+				  }
+				  else
+				  {
+					  LL_GPIO_SetOutputPin (GPIOI, GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15);
+				  }
+				  HAL_Delay(1);
+			  }
+		  }
+
 	  }
-	  else
-	  {
-		  HAL_GPIO_WritePin(GPIOI,GREEN_LED_Pin, GPIO_PIN_SET);
-	  }
-	  }*/
   }
   /* USER CODE END 3 */
 }
@@ -212,33 +221,23 @@ void SystemClock_Config(void)
   */
 static void MX_GPIO_Init(void)
 {
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPIOC_CLK_ENABLE();
-  __HAL_RCC_GPIOI_CLK_ENABLE();
-  __HAL_RCC_GPIOH_CLK_ENABLE();
+  LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_GPIOA);
+  LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_GPIOI);
+  LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_GPIOH);
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15, GPIO_PIN_SET);
+  /**/
+  LL_GPIO_SetOutputPin(GPIOI, GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15);
 
-  /*Configure GPIO pin : PC13 */
-  GPIO_InitStruct.Pin = GPIO_PIN_13;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : GREEN_LED_Pin PI13 PI14 PI15 */
-  GPIO_InitStruct.Pin = GREEN_LED_Pin|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
-
-  /* EXTI interrupt init*/
-  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
+  /**/
+  GPIO_InitStruct.Pin = GREEN_LED_Pin|LL_GPIO_PIN_14|LL_GPIO_PIN_13|LL_GPIO_PIN_15;
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_OUTPUT;
+  GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;
+  LL_GPIO_Init(GPIOI, &GPIO_InitStruct);
 
 }
 

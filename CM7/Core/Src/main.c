@@ -70,9 +70,9 @@ int main(void)
 {
   /* USER CODE BEGIN 1 */
 	Pin_PulseTypeDef FirstStr;
-	FirstStr.Pins = 13;
-	FirstStr.Pulse = 1000;
-	FirstStr.Pause = 1000;
+	FirstStr.Pins = 14;
+	FirstStr.Pulse = 800;
+	FirstStr.Pause = 800;
 	FirstStr.Count = 5;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */

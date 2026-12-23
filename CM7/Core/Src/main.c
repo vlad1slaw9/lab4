@@ -55,6 +55,7 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
 void MakePulse(Pin_PulseTypeDef* str);
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -74,6 +75,8 @@ int main(void)
 	FirstStr.Pulse = 1000;
 	FirstStr.Pause = 1000;
 	FirstStr.Count = 5;
+
+	int pochty;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
